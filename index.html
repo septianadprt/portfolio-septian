@@ -51,6 +51,17 @@
   </script>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <!-- Vercel Web Analytics: enable in project dashboard before deploying.
+       If Vercel supplies a project-specific script path, replace the path below. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    if (location.hostname === 'septianadipratama.vercel.app') {
+      const analytics = document.createElement('script');
+      analytics.defer = true;
+      analytics.src = '/_vercel/insights/script.js';
+      document.head.appendChild(analytics);
+    }
+  </script>
 </head>
 <body>
 <a class="skip" href="#main">Lewati navigasi</a>
@@ -65,15 +76,17 @@
 </header>
 <main id="main" class="wrap">
   <section id="home" class="hero">
+    <div class="hero-fx" aria-hidden="true"><div class="aurora aurora-one"></div><div class="aurora aurora-two"></div><div class="tech-grid"></div><canvas id="particle-field"></canvas></div>
     <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> HELLO, WORLD!</p>
-      <h1>Hi, I'm<br>Septian Adi<br>Pratama<span>.</span></h1>
+      <h1><span class="name-line">Hi, I'm</span><br><span class="name-line">Septian Adi</span><br><span class="name-line">Pratama<span class="name-dot">.</span></span></h1>
       <p class="role">IT Student <span>/</span> Creative Enthusiast</p>
       <p class="dynamic-line" aria-hidden="true"><span class="dynamic-prefix">Exploring</span> <span id="dynamic-word">Programming</span><span class="typing-caret"></span></p>
       <p class="intro">Mahasiswa IT yang tertarik pada dunia teknologi dan kreativitas. Senang belajar, membuat sesuatu, dan mengeksplorasi ide baru.</p>
       <div class="actions"><a class="btn primary" href="#about">Kenali saya <span aria-hidden="true">↘</span></a><a class="btn" href="#contact">Let's connect <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div class="portrait"><div class="portrait-top"><span>PROFILE / 01</span><span>✳</span></div><img src="assets/profile.jpg" alt="Foto Septian Adi Pratama" width="1152" height="1536"><div class="portrait-bottom"><span><i class="dot"></i> IT Student</span><span>2024 — sekarang</span></div></div>
+    <div class="portrait-stage"><div class="orbit-ring" aria-hidden="true"></div><div class="orbit-ring orbit-ring-two" aria-hidden="true"></div><div class="portrait"><div class="portrait-top"><span>PROFILE / 01</span><span>✳</span></div><img src="assets/profile.jpg" alt="Foto Septian Adi Pratama" width="1152" height="1536"><div class="portrait-bottom"><span><i class="dot"></i> IT Student</span><span>2024 — sekarang</span></div></div></div>
   </section>
+  <div class="motion-toolbar"><span aria-hidden="true">✦</span><button type="button" id="motion-toggle" aria-pressed="false" hidden>Jeda animasi</button></div>
   <section id="about" class="section">
     <div class="section-head"><p class="eyebrow">01 / ABOUT ME</p><h2>Teknologi &amp; kreativitas<span>.</span></h2></div>
     <div class="bento"><article class="tile about-tile"><span class="tag">A little about me</span><h3>Belajar. Berkarya. Bertumbuh.</h3><p>Saya Septian, mahasiswa ISB Atma Luhur di Pangkalpinang. Saya memiliki minat dalam programming, desain, fotografi, dan editing. Komitmen serta tekad yang kuat menjadi bagian dari cara saya mengembangkan diri.</p></article>

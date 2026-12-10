@@ -73,7 +73,7 @@ renderProgress();
 if ('IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {
-      if (!reduceMotion.matches) entry.target.classList.add('reveal-enter');
+      if (!motionOff()) entry.target.classList.add('reveal-enter');
       reveal.unobserve(entry.target);
     }
   }, {threshold:0.08});
@@ -81,21 +81,22 @@ if ('IntersectionObserver' in window) {
 }
 
 const word = document.getElementById('dynamic-word');
-const words = ['Programming','Design','Photography','Editing','Programming'];
-let wordTimer;
-let wordIndex = 0;
-function nextWord() {
-  if (reduceMotion.matches || wordIndex >= words.length - 1) return;
-  word.textContent = words[++wordIndex];
-  if (wordIndex < words.length - 1) wordTimer = setTimeout(nextWord, 1050);
+const words = ['Programming','Design','Photography','Editing'];
+let wordTimer, wordIndex=0, charIndex=words[0].length, deleting=true;
+function motionOff(){return reduceMotion.matches || root.dataset.motion === 'paused';}
+function typeNext(){
+  if(motionOff() || document.hidden) return;
+  const current=words[wordIndex];
+  charIndex += deleting ? -1 : 1;
+  word.textContent=current.slice(0,Math.max(0,charIndex));
+  let delay=deleting?45:85;
+  if(deleting && charIndex<=0){wordIndex=(wordIndex+1)%words.length;deleting=false;delay=220;}
+  else if(!deleting && charIndex>=current.length){deleting=true;delay=1800;}
+  wordTimer=setTimeout(typeNext,delay);
 }
-function startWordAnimation() {
-  clearTimeout(wordTimer); wordIndex = 0; word.textContent = words[0];
-  if (!reduceMotion.matches) wordTimer = setTimeout(nextWord, 850);
-}
+function startWordAnimation(){clearTimeout(wordTimer);wordIndex=0;charIndex=words[0].length;deleting=true;word.textContent=words[0];if(!motionOff()&&!document.hidden) wordTimer=setTimeout(typeNext,1800);}
 startWordAnimation();
-reduceMotion.addEventListener('change', startWordAnimation);
-
+reduceMotion.addEventListener('change',startWordAnimation);
 const filters = document.querySelector('.award-filters');
 const filterButtons = [...filters.querySelectorAll('button')];
 const awards = [...document.querySelectorAll('.award')];
@@ -105,7 +106,50 @@ filterButtons.forEach(button => button.addEventListener('click', () => {
   filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   awards.forEach(award => {
     award.hidden = year !== 'all' && award.querySelector('.tag').textContent.trim() !== year;
-    if (!award.hidden && !reduceMotion.matches && award.animate) award.animate([{opacity:.35,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:250,easing:'ease-out'});
+    if (!award.hidden && !motionOff() && award.animate) award.animate([{opacity:.35,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:250,easing:'ease-out'});
   });
   updateNav(); scheduleProgress();
 }));
+
+// V10: particle constellation in hero only; stop offscreen or on hidden tabs.
+const hero=document.querySelector('.hero');
+const canvas=document.querySelector('#particle-field');
+const ctx=canvas.getContext('2d');
+const motionButton=document.getElementById('motion-toggle');
+const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
+let visible=true, particles=[], w=0,h=0, raf=0, last=0;
+function sizeField(){
+  if(!ctx) return;
+  w=hero.clientWidth; h=hero.clientHeight;
+  const dpr=Math.min(devicePixelRatio||1,1.5);
+  canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=w<600?21:49;
+  particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,r:Math.random()*1.6+.7}));
+}
+function drawField(t){
+  raf=0;if(!ctx||motionOff()||!visible||document.hidden)return;
+  const dt=last?Math.min((t-last)/16.67,2):1;last=t;
+  ctx.clearRect(0,0,w,h);
+  const rgb=root.dataset.theme==='light'?'23,102,56':'168,237,184';
+  for(let i=0;i<particles.length;i++){
+    const p=particles[i];p.x=(p.x+p.vx*dt+w)%w;p.y=(p.y+p.vy*dt+h)%h;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${rgb},.53)`;ctx.fill();
+    for(let j=i+1;j<particles.length;j++){
+      const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+      if(d<10000){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(${rgb},${.16*(1-Math.sqrt(d)/100)})`;ctx.lineWidth=.7;ctx.stroke();}
+    }
+  }
+  raf=requestAnimationFrame(drawField);
+}
+function syncField(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(ctx&&visible&&!motionOff()&&!document.hidden)raf=requestAnimationFrame(drawField);else if(ctx)ctx.clearRect(0,0,w,h);}
+if(ctx){sizeField();if('ResizeObserver' in window)new ResizeObserver(()=>{sizeField();syncField();}).observe(hero);else addEventListener('resize',()=>{sizeField();syncField();});if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;syncField();},{threshold:0}).observe(hero);syncField();}
+for(const el of document.querySelectorAll('.tile,.portrait')){
+  el.addEventListener('pointermove',e=>{if(motionOff()||!finePointer.matches||e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,limit=el.classList.contains('portrait')?12:5;el.style.setProperty('--rx',`${(0.5-y)*limit}deg`);el.style.setProperty('--ry',`${(x-0.5)*limit}deg`);el.style.setProperty('--mx',`${x*100}%`);el.style.setProperty('--my',`${y*100}%`);});
+  el.addEventListener('pointerleave',()=>{el.style.removeProperty('--rx');el.style.removeProperty('--ry');});
+}
+for(const group of document.querySelectorAll('.bento,.two-col,.achievement-grid'))[...group.children].forEach((el,i)=>el.style.setProperty('--stagger',`${i*75}ms`));
+function syncMotion(){motionButton.hidden=reduceMotion.matches;motionButton.setAttribute('aria-pressed',String(motionOff()));motionButton.textContent=motionOff()?'Aktifkan animasi':'Jeda animasi';startWordAnimation();syncField();}
+try{if(localStorage.getItem('portfolio-motion')==='paused')root.dataset.motion='paused';}catch{}
+motionButton.addEventListener('click',()=>{root.dataset.motion=root.dataset.motion==='paused'?'active':'paused';try{localStorage.setItem('portfolio-motion',root.dataset.motion);}catch{}syncMotion();});
+reduceMotion.addEventListener('change',syncMotion);
+document.addEventListener('visibilitychange',()=>{startWordAnimation();syncField();});syncMotion();
