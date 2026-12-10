@@ -155,3 +155,89 @@ html,body{max-width:100%;overflow-x:clip}
 @keyframes mobile-orbit{from{opacity:.5;transform:scale(.99)}to{opacity:1;transform:scale(1.005)}}
 @keyframes mobile-title-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hero h1 .name-line,.hero h1 .name-line:nth-of-type(3),.portrait-stage,.orbit-ring{animation:none!important;transform:none!important;opacity:1!important}.hero h1 .name-line:nth-of-type(3){color:var(--text);background:none}}
+
+
+/* V14: consistent portrait frame across desktop, tablet, and mobile */
+:root{
+  --frame-max: 400px;
+  --frame-ring-1: -12px;
+  --frame-ring-2: -24px;
+  --frame-rot-1: -4deg;
+  --frame-rot-2: 5deg;
+}
+.portrait-stage{
+  width:min(100%, var(--frame-max));
+  max-width:var(--frame-max);
+  margin-inline:auto;
+  justify-self:center;
+  align-self:center;
+}
+.hero .portrait{
+  width:100%;
+  max-width:100%;
+  border-radius:24px;
+  padding:20px;
+}
+.portrait-top{margin-bottom:2px}
+.portrait img{
+  width:min(100%, 264px);
+  max-width:78%;
+  margin:24px auto;
+  border-radius:18px;
+  outline-offset:6px;
+}
+.orbit-ring{
+  inset:var(--frame-ring-1);
+  border-radius:34px;
+  transform:rotate(var(--frame-rot-1));
+}
+.orbit-ring-two{
+  inset:var(--frame-ring-2);
+  transform:rotate(var(--frame-rot-2));
+}
+@media (min-width: 761px) and (max-width: 1100px){
+  :root{
+    --frame-max: 360px;
+    --frame-ring-1: -10px;
+    --frame-ring-2: -20px;
+  }
+  .portrait-stage{width:min(100%, var(--frame-max))}
+  .hero .portrait{padding:18px}
+  .portrait img{max-width:76%; margin:22px auto}
+}
+@media (max-width: 760px){
+  :root{
+    --frame-max: 330px;
+    --frame-ring-1: -8px;
+    --frame-ring-2: -16px;
+    --frame-rot-1: -3deg;
+    --frame-rot-2: 4deg;
+  }
+  .portrait-stage{
+    width:min(calc(100% - 24px), var(--frame-max));
+    max-width:var(--frame-max);
+  }
+  .hero .portrait{
+    padding:16px;
+    border-radius:22px;
+  }
+  .portrait img{
+    width:min(100%, 228px);
+    max-width:78%;
+    margin:20px auto;
+    border-radius:16px;
+  }
+  .orbit-ring{transform:rotate(var(--frame-rot-1)); animation:orbit-sway 8s ease-in-out infinite alternate}
+  .orbit-ring-two{transform:rotate(var(--frame-rot-2)); animation-direction:alternate-reverse; animation-delay:-2s}
+}
+@media (max-width: 420px){
+  :root{
+    --frame-max: 305px;
+    --frame-ring-1: -7px;
+    --frame-ring-2: -14px;
+  }
+  .portrait-stage{width:min(calc(100% - 18px), var(--frame-max))}
+  .hero .portrait{padding:14px}
+  .portrait img{width:min(100%, 210px); max-width:80%; margin:18px auto}
+  .portrait-bottom{font-size:9px}
+}
