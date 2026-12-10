@@ -26,3 +26,34 @@
 /* Empat kartu prestasi: 4 kolom desktop lebar, 2 tablet/laptop, 1 mobile. */
 @media (min-width: 1100px){.achievement-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:761px) and (max-width:1099px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* V9 — lightweight motion and interactive details */
+[hidden]{display:none!important}
+.reading-progress{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:2}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:4% -1% 0;pointer-events:none;background:radial-gradient(ellipse at 75% 38%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 62%);opacity:.75;animation:ambient-in 1.6s ease-out both}
+@keyframes ambient-in{from{opacity:0}to{opacity:.75}}
+.dynamic-line{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;color:var(--accent);margin:0 0 16px;min-height:22px}
+.dynamic-prefix{color:var(--muted)}
+.typing-caret{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:4px;vertical-align:-.12em;animation:caret-blink .8s step-end 12}
+@keyframes caret-blink{50%{opacity:0}}
+.hero-copy{animation:hero-in .75s cubic-bezier(.2,.75,.2,1) both}
+.hero .portrait{animation:hero-in .85s .12s cubic-bezier(.2,.75,.2,1) both;transition:box-shadow .25s,border-color .25s}
+@keyframes hero-in{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.reveal-enter{animation:hero-in .65s cubic-bezier(.2,.75,.2,1) both}
+.tile{transition:border-color .22s,transform .22s,box-shadow .22s,background .22s}
+.skill-grid div,.award-filters button,.floating-top{transition:background .22s,border-color .22s,transform .22s,color .22s}
+@media(hover:hover) and (pointer:fine){
+ .tile:hover{transform:translateY(-4px);box-shadow:0 12px 28px var(--shadow)}
+ .hero .portrait:hover{border-color:var(--accent);box-shadow:0 18px 44px var(--shadow),0 0 30px color-mix(in srgb,var(--accent) 14%,transparent)}
+ .skill-grid div:hover{transform:translateY(-2px);border-color:var(--accent)}
+ .award-filters button:hover,.floating-top:hover{border-color:var(--accent);transform:translateY(-2px)}
+}
+.award-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.award-filters button{min-height:44px;padding:8px 17px;background:var(--panel);border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:650;color:var(--muted)}
+.award-filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.floating-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9;display:grid;place-items:center;width:46px;height:46px;background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--accent);font-size:22px;box-shadow:0 8px 25px var(--shadow)}
+.floating-top:focus-visible{outline-offset:3px}
+@media(max-width:760px){.hero::before{background:radial-gradient(ellipse at 50% 62%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 65%)}.footer{padding-bottom:70px}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero .portrait,.hero::before,.reveal-enter,.typing-caret{animation:none!important}.typing-caret{display:none}.tile:hover,.skill-grid div:hover,.award-filters button:hover,.floating-top:hover,.btn:hover{transform:none}}

@@ -52,3 +52,60 @@ copyEmailButton.addEventListener('click', async () => {
     copyStatus.textContent = copied ? 'Alamat email berhasil disalin.' : 'Alamat email dipilih. Salin secara manual.';
   }
 });
+
+
+// V9: progressive enhancements. Content remains visible without JavaScript.
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const progress = document.querySelector('.reading-progress');
+const topLink = document.querySelector('.floating-top');
+let scrollFrame = 0;
+function renderProgress() {
+  scrollFrame = 0;
+  const total = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = `scaleX(${total > 0 ? Math.min(1, Math.max(0, scrollY / total)) : 0})`;
+  topLink.hidden = scrollY < 450;
+}
+function scheduleProgress() { if (!scrollFrame) scrollFrame = requestAnimationFrame(renderProgress); }
+addEventListener('scroll', scheduleProgress, {passive:true});
+addEventListener('resize', scheduleProgress);
+renderProgress();
+
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      if (!reduceMotion.matches) entry.target.classList.add('reveal-enter');
+      reveal.unobserve(entry.target);
+    }
+  }, {threshold:0.08});
+  document.querySelectorAll('.section-head,.tile,.contact h2').forEach(el => reveal.observe(el));
+}
+
+const word = document.getElementById('dynamic-word');
+const words = ['Programming','Design','Photography','Editing','Programming'];
+let wordTimer;
+let wordIndex = 0;
+function nextWord() {
+  if (reduceMotion.matches || wordIndex >= words.length - 1) return;
+  word.textContent = words[++wordIndex];
+  if (wordIndex < words.length - 1) wordTimer = setTimeout(nextWord, 1050);
+}
+function startWordAnimation() {
+  clearTimeout(wordTimer); wordIndex = 0; word.textContent = words[0];
+  if (!reduceMotion.matches) wordTimer = setTimeout(nextWord, 850);
+}
+startWordAnimation();
+reduceMotion.addEventListener('change', startWordAnimation);
+
+const filters = document.querySelector('.award-filters');
+const filterButtons = [...filters.querySelectorAll('button')];
+const awards = [...document.querySelectorAll('.award')];
+filters.hidden = false;
+filterButtons.forEach(button => button.addEventListener('click', () => {
+  const year = button.dataset.year;
+  filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  awards.forEach(award => {
+    award.hidden = year !== 'all' && award.querySelector('.tag').textContent.trim() !== year;
+    if (!award.hidden && !reduceMotion.matches && award.animate) award.animate([{opacity:.35,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:250,easing:'ease-out'});
+  });
+  updateNav(); scheduleProgress();
+}));
