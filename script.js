@@ -121,9 +121,9 @@ let visible=true, particles=[], w=0,h=0, raf=0, last=0;
 function sizeField(){
   if(!ctx) return;
   w=hero.clientWidth; h=hero.clientHeight;
-  const dpr=Math.min(devicePixelRatio||1,1.5);
+  const dpr=Math.min(devicePixelRatio||1,w<760?1:1.5);
   canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=w<600?21:49;
+  const count=w<760?18:w<1100?34:56;
   particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,r:Math.random()*1.6+.7}));
 }
 function drawField(t){
@@ -144,7 +144,7 @@ function drawField(t){
 function syncField(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(ctx&&visible&&!motionOff()&&!document.hidden)raf=requestAnimationFrame(drawField);else if(ctx)ctx.clearRect(0,0,w,h);}
 if(ctx){sizeField();if('ResizeObserver' in window)new ResizeObserver(()=>{sizeField();syncField();}).observe(hero);else addEventListener('resize',()=>{sizeField();syncField();});if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;syncField();},{threshold:0}).observe(hero);syncField();}
 for(const el of document.querySelectorAll('.tile,.portrait')){
-  el.addEventListener('pointermove',e=>{if(motionOff()||!finePointer.matches||e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,limit=el.classList.contains('portrait')?12:5;el.style.setProperty('--rx',`${(0.5-y)*limit}deg`);el.style.setProperty('--ry',`${(x-0.5)*limit}deg`);el.style.setProperty('--mx',`${x*100}%`);el.style.setProperty('--my',`${y*100}%`);});
+  el.addEventListener('pointermove',e=>{if(motionOff()||!finePointer.matches||mobileQuery.matches||e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,limit=el.classList.contains('portrait')?12:5;el.style.setProperty('--rx',`${(0.5-y)*limit}deg`);el.style.setProperty('--ry',`${(x-0.5)*limit}deg`);el.style.setProperty('--mx',`${x*100}%`);el.style.setProperty('--my',`${y*100}%`);});
   el.addEventListener('pointerleave',()=>{el.style.removeProperty('--rx');el.style.removeProperty('--ry');});
 }
 for(const group of document.querySelectorAll('.bento,.two-col,.achievement-grid'))[...group.children].forEach((el,i)=>el.style.setProperty('--stagger',`${i*75}ms`));
