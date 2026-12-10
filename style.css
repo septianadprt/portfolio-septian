@@ -22,3 +22,7 @@
 /* Contact fallback */
 .email-fallback{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin-top:18px;color:var(--muted);font-size:12px}.email-fallback #email-address{overflow-wrap:anywhere;user-select:all}.email-fallback .copy-email,.email-fallback a{border:0;background:transparent;color:var(--accent);padding:6px 2px;font-size:12px;text-decoration:underline;text-underline-offset:3px}.email-fallback #copy-status{flex-basis:100%;color:var(--accent)}.email-fallback #copy-status:empty{display:none}
 @media(max-width:380px){.email-fallback #email-address{flex-basis:100%}}
+
+/* Empat kartu prestasi: 4 kolom desktop lebar, 2 tablet/laptop, 1 mobile. */
+@media (min-width: 1100px){.achievement-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:761px) and (max-width:1099px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
