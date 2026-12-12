@@ -40,8 +40,8 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="style.css?v=22">
-  <script src="script.js?v=22" defer></script>
+  <link rel="stylesheet" href="style.css?v=24">
+  <script src="script.js?v=24" defer></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     if (location.hostname === 'septianadipratama.vercel.app') {
@@ -85,6 +85,7 @@
         <a href="#contact">Contact</a>
       </div>
       <div class="nav-actions">
+        <button id="lang-toggle" class="icon-btn lang-toggle" type="button" aria-label="Switch language to English">EN</button>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Ganti tema">
           <span class="sun">☼</span>
         </button>
@@ -120,7 +121,7 @@
           <div class="ring ring-two" aria-hidden="true"></div>
           <article class="portrait-card glass tilt-card">
             <div class="portrait-top"><span>PROFILE / 01</span><span>✳</span></div>
-            <img src="assets/profile.png" alt="Foto Septian Adi Pratama" width="1152" height="1536">
+            <img fetchpriority="high" decoding="async" src="assets/profile.png" alt="Foto Septian Adi Pratama" width="1152" height="1536">
             <div class="portrait-bottom"><span><i class="live-dot"></i> IT Student</span><span>2024 — sekarang</span></div>
           </article>
         </div>
@@ -208,31 +209,31 @@
       </div>
       <div class="certificate-grid">
         <article class="glass cert-card reveal" data-delay="0">
-          <img src="assets/certificates/blk-2024-redacted.png" alt="Sertifikat BLK Perawatan Sepeda Motor Injeksi 2024">
+          <img loading="lazy" decoding="async" src="assets/certificates/blk-2024-redacted.png" alt="Sertifikat BLK Perawatan Sepeda Motor Injeksi 2024">
           <div class="cert-info"><span class="cert-year">2024</span><h3>Pelatihan Perawatan Sepeda Motor Injeksi (BLK)</h3><p>Lulus pelatihan 240 JP di BLK Komunitas YAPPAM. Data pribadi disamarkan.</p><div class="cert-actions"><a class="btn tiny secondary" href="assets/certificates/Sertifikat-BLK-2024-Redacted.pdf" target="_blank" rel="noopener noreferrer">Preview PDF</a><a class="btn tiny secondary" href="assets/certificates/Sertifikat-BLK-2024-Redacted.pdf" download>Download PDF</a></div></div>
         </article>
         <article class="glass cert-card reveal" data-delay="60">
-          <img src="assets/certificates/pisa-2022.webp" alt="Sertifikat Partisipasi OECD PISA 2022">
+          <img loading="lazy" decoding="async" src="assets/certificates/pisa-2022.webp" alt="Sertifikat Partisipasi OECD PISA 2022">
           <div class="cert-info"><span class="cert-year">2022</span><h3>Sampel OECD (PISA)</h3><p>Partisipasi sebagai siswa sampel dalam studi utama OECD PISA 2022 untuk Indonesia.</p><div class="cert-actions"><button class="btn tiny open-lightbox" data-image="assets/certificates/pisa-2022.webp" data-title="Sertifikat OECD PISA 2022">Preview</button></div></div>
         </article>
         <article class="glass cert-card reveal" data-delay="120">
-          <img src="assets/certificates/kti-2024.webp" alt="Sertifikat Karya Tulis Ilmiah 2024">
+          <img loading="lazy" decoding="async" src="assets/certificates/kti-2024.webp" alt="Sertifikat Karya Tulis Ilmiah 2024">
           <div class="cert-info"><span class="cert-year">2024</span><h3>Karya Tulis Ilmiah</h3><p>Menyelesaikan tugas akhir karya tulis ilmiah di MA Al-Muhajirin Koba.</p><div class="cert-actions"><button class="btn tiny open-lightbox" data-image="assets/certificates/kti-2024.webp" data-title="Sertifikat KTI 2024">Preview</button></div></div>
         </article>
         <article class="glass cert-card reveal" data-delay="180">
-          <img src="assets/certificates/media-pikr-2023.webp" alt="Sertifikat penghargaan anggota tim media PIK-R Al Fatih 2023">
+          <img loading="lazy" decoding="async" src="assets/certificates/media-pikr-2023.webp" alt="Sertifikat penghargaan anggota tim media PIK-R Al Fatih 2023">
           <div class="cert-info"><span class="cert-year">2023</span><h3>Divisi Media PIK-R Al-Fatih</h3><p>Penghargaan atas kontribusi sebagai anggota tim media PIK-R Al Fatih.</p><div class="cert-actions"><button class="btn tiny open-lightbox" data-image="assets/certificates/media-pikr-2023.webp" data-title="Sertifikat PIK-R Al-Fatih">Preview</button></div></div>
         </article>
         <article class="glass cert-card reveal" data-delay="240">
-          <img src="assets/certificates/confest-2021.webp" alt="Sertifikat Juara 3 Lomba Video Singkat Kreatif CONFEST UBB 2021">
+          <img loading="lazy" decoding="async" src="assets/certificates/confest-2021.webp" alt="Sertifikat Juara 3 Lomba Video Singkat Kreatif CONFEST UBB 2021">
           <div class="cert-info"><span class="cert-year">2021</span><h3>Juara 3 Video Kreatif UBB</h3><p>Lomba video singkat kreatif CONFEST 8TH Universitas Bangka Belitung.</p><div class="cert-actions"><button class="btn tiny open-lightbox" data-image="assets/certificates/confest-2021.webp" data-title="Sertifikat Juara 3 Video Kreatif UBB">Preview</button></div></div>
         </article>
         <article class="glass cert-card reveal" data-delay="300">
-          <img src="assets/certificates/genre-iklan-2021.webp" alt="Piagam penghargaan Juara III Iklan Linimasa GenRe Bangka Tengah 2021">
+          <img loading="lazy" decoding="async" src="assets/certificates/genre-iklan-2021.webp" alt="Piagam penghargaan Juara III Iklan Linimasa GenRe Bangka Tengah 2021">
           <div class="cert-info"><span class="cert-year">2021</span><h3>Juara III Iklan Linimasa GenRe</h3><p>Prestasi pada lomba iklan linimasa GenRe tingkat Kabupaten Bangka Tengah.</p><div class="cert-actions"><button class="btn tiny open-lightbox" data-image="assets/certificates/genre-iklan-2021.webp" data-title="Juara III Iklan Linimasa GenRe 2021">Preview</button></div></div>
         </article>
         <article class="glass cert-card reveal" data-delay="360">
-          <img src="assets/certificates/duta-genre-2024.webp" alt="Sertifikat Runner Up III Duta GenRe Bangka Tengah 2024">
+          <img loading="lazy" decoding="async" src="assets/certificates/duta-genre-2024.webp" alt="Sertifikat Runner Up III Duta GenRe Bangka Tengah 2024">
           <div class="cert-info"><span class="cert-year">2024</span><h3>Runner Up 3 Duta GenRe Bangka Tengah</h3><p>Penghargaan atas pencapaian Runner Up III Duta GenRe Kabupaten Bangka Tengah.</p><div class="cert-actions"><button class="btn tiny open-lightbox" data-image="assets/certificates/duta-genre-2024.webp" data-title="Runner Up 3 Duta GenRe 2024">Preview</button></div></div>
         </article>
       </div>
@@ -245,7 +246,8 @@
       </div>
       <div class="contact-grid">
         <article class="glass panel reveal" data-delay="0">
-          <h3>Contact me</h3>
+          <h3>Siap berkolaborasi</h3>
+          <p>Terbuka untuk diskusi, kolaborasi proyek, kegiatan organisasi, maupun kesempatan pengembangan diri.</p>
           <div class="contact-actions">
             <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=septianadipratama06%40gmail.com&amp;su=Halo%20Septian" target="_blank" rel="noopener noreferrer">Kirim Email</a>
             <a class="btn secondary" href="https://www.instagram.com/septianadprt/" target="_blank" rel="noopener">Instagram</a>
@@ -254,7 +256,7 @@
         <article class="glass panel reveal" data-delay="100">
           <h3>Quick info</h3>
           <ul class="quick-info">
-            <li><span>Domisili</span><strong>Pangkalpinang / Bangka Tengah (Koba)</strong></li>
+            <li><span>Domisili</span><strong>Pangkalpinang / Bangka Tengah</strong></li>
             <li><span>Status</span><strong>Mahasiswa IT</strong></li>
             <li><span>Fokus</span><strong>Programming, Design, Media</strong></li>
             <li><span>Website</span><strong>septianadipratama.vercel.app</strong></li>
@@ -265,11 +267,32 @@
   </main>
 
   <footer class="footer wrap">
-    <p>© <span id="year"></span> Septian Adi Pratama.</p>
+    <p>© <span id="year"></span> Septian Adi Pratama. Crafted with glassy UI, 3D motion, and cinematic transitions.</p>
   </footer>
 
+  <div id="cursor-trail" aria-hidden="true"></div>
+  <div id="section-transition" aria-hidden="true"></div>
+  <aside class="music-panel glass" id="music-panel" hidden aria-label="Pemutar musik">
+    <div class="music-head"><div><span class="music-kicker">BACKGROUND AUDIO</span><strong id="music-heading">Playlist Spotify</strong></div><button class="icon-btn" id="music-close" type="button" aria-label="Tutup pemutar">×</button></div>
+    <div class="music-sources" role="group" aria-label="Sumber musik" id="music-sources">
+      <button type="button" class="music-source" id="source-spotify" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5 9c4.7-1.4 9.7-.9 14 1.5M6 12.5c4-1.1 8-.7 11.5 1.2M7 16c3-.8 6-.5 9 1" fill="none" stroke="#121212" stroke-width="1.7" stroke-linecap="round"/></svg> Spotify</button>
+      <button type="button" class="music-source" id="source-ambient" aria-pressed="false">♫ Ambient</button>
+    </div>
+    <section id="spotify-pane" aria-label="Spotify">
+      <div id="spotify-embed" class="spotify-embed" data-url="https://open.spotify.com/embed/playlist/2lLYKIdZD1XBq1PPMbfQ4x?utm_source=generator"></div>
+      <a class="spotify-link" href="https://open.spotify.com/playlist/2lLYKIdZD1XBq1PPMbfQ4x" target="_blank" rel="noopener noreferrer" id="spotify-link">Buka di Spotify ↗</a>
+      <p class="spotify-note" id="spotify-note">Tekan Play di Spotify. Menutup panel akan menghentikan Spotify.</p>
+      <p class="spotify-note" id="spotify-limit">Pemutaran penuh mengikuti akun, perangkat, dan ketersediaan Spotify.</p>
+    </section>
+    <section id="ambient-pane" hidden aria-label="Ambient">
+    <div class="music-spectrum" id="music-spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="music-controls"><button class="icon-btn" id="audio-play" type="button" aria-label="Putar musik">▶</button><div class="music-timeline"><input id="audio-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posisi musik" disabled><div class="music-time"><span id="audio-current">0:00</span><span id="audio-duration">0:00</span></div></div></div>
+    <label class="music-volume"><span>Volume</span><input id="audio-volume" type="range" min="0" max="100" value="35" aria-label="Volume"><output id="volume-value">35%</output></label>
+    <p id="audio-status" role="status"></p>
+    </section>
+  </aside>
   <div class="floating-tools">
-    <button class="tool-btn glass" id="music-toggle" type="button" aria-pressed="false" aria-label="Putar musik latar"><span class="tool-icon">♫</span><span class="tool-label">Music</span></button>
+    <button class="tool-btn glass" id="music-toggle" type="button" aria-expanded="false" aria-controls="music-panel" aria-label="Buka pemutar musik"><span class="tool-icon">♫</span><span class="tool-label">Music</span></button>
     <button class="tool-btn glass" id="motion-toggle" type="button" aria-pressed="false" aria-label="Jeda animasi"><span class="tool-icon">◌</span><span class="tool-label">Motion</span></button>
     <a class="tool-btn glass" href="#home" aria-label="Kembali ke atas"><span class="tool-icon">↑</span><span class="tool-label">Top</span></a>
   </div>
