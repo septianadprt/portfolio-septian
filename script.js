@@ -4,6 +4,10 @@ const qsa = (s, p=document) => [...p.querySelectorAll(s)];
 window.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
   const body = document.body;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let motionPaused = motionPreference.matches;
+  let motionExplicit = false;
+  root.dataset.motion = motionPaused ? 'paused' : 'running';
 
   // Loader
   const loader = qs('#site-loader');
@@ -90,6 +94,7 @@ window.addEventListener('DOMContentLoaded', () => {
   let deleting = false;
   const typeLoop = () => {
     if (!typedWord) return;
+    if (motionPaused) { setTimeout(typeLoop, 250); return; }
     const current = words[wordIndex];
     typedWord.textContent = current.slice(0, charIndex);
     if (!deleting) {
@@ -114,7 +119,7 @@ window.addEventListener('DOMContentLoaded', () => {
   // Tilt cards and portrait 3D
   const tiltTargets = qsa('.tilt-card');
   const tilt = (e, el) => {
-    if (window.innerWidth < 761) return;
+    if (motionPaused || window.innerWidth < 761 || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
     const rect = el.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
@@ -176,18 +181,24 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Motion toggle
   const motionToggle = qs('#motion-toggle');
-  let motionPaused = false;
-  motionToggle?.addEventListener('click', () => {
-    motionPaused = !motionPaused;
+  const updateMotion = () => {
     root.dataset.motion = motionPaused ? 'paused' : 'running';
     motionToggle.setAttribute('aria-pressed', String(motionPaused));
-    motionToggle.querySelector('.tool-label').textContent = motionPaused ? 'Paused' : 'Motion';
-    if (motionPaused) {
-      audio.pause();
-      playing = false;
-      musicToggle.setAttribute('aria-pressed', 'false');
-      musicToggle.querySelector('.tool-label').textContent = 'Music';
-    }
+    const label = motionPaused ? 'Aktifkan animasi' : 'Jeda animasi';
+    motionToggle.setAttribute('aria-label', label);
+    motionToggle.title = label;
+    motionToggle.querySelector('.tool-label').textContent = motionPaused ? 'Play motion' : 'Motion';
+    motionToggle.querySelector('.tool-icon').textContent = motionPaused ? '▶' : '◌';
+    if (motionPaused) tiltTargets.forEach(el => el.style.transform = '');
+    syncStars();
+  };
+  motionToggle?.addEventListener('click', () => {
+    motionExplicit = true;
+    motionPaused = !motionPaused;
+    updateMotion();
+  });
+  motionPreference.addEventListener('change', e => {
+    if (!motionExplicit) { motionPaused = e.matches; updateMotion(); }
   });
 
   // Cinematic starfield
@@ -208,8 +219,10 @@ window.addEventListener('DOMContentLoaded', () => {
       s: Math.random() * .35 + .08
     }));
   };
+  let starFrame = null;
   const drawStars = () => {
-    if (root.dataset.motion === 'paused' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    starFrame = null;
+    if (motionPaused || document.hidden || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     stars.forEach(star => {
       star.y += star.s;
@@ -219,9 +232,15 @@ window.addEventListener('DOMContentLoaded', () => {
       ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
       ctx.fill();
     });
-    requestAnimationFrame(drawStars);
+    starFrame = requestAnimationFrame(drawStars);
   };
+  function syncStars() {
+    if (starFrame !== null) cancelAnimationFrame(starFrame);
+    starFrame = null;
+    if (!motionPaused && !document.hidden && ctx) starFrame = requestAnimationFrame(drawStars);
+  }
   resizeCanvas();
-  drawStars();
+  updateMotion();
+  document.addEventListener('visibilitychange', syncStars);
   window.addEventListener('resize', resizeCanvas);
 });

@@ -140,9 +140,9 @@ button{font:inherit;cursor:pointer}
   .lightbox-close{top:10px;right:10px}
 }
 @media (prefers-reduced-motion: reduce){
-  *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-  #starfield{display:none}
-  .reveal{opacity:1;transform:none}
+  html:not([data-motion="running"]) *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  html:not([data-motion="running"]) #starfield{display:none}
+  html:not([data-motion="running"]) .reveal{opacity:1;transform:none}
 }
 html[data-motion="paused"] *,html[data-motion="paused"] *::before,html[data-motion="paused"] *::after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important}
 html[data-motion="paused"] .reveal{opacity:1;transform:none}
@@ -182,3 +182,86 @@ html[data-motion="paused"] .reveal{opacity:1;transform:none}
 
 /* V20: preserve image ratio, readable preview controls */
 .portrait-card{overflow:hidden}.portrait-card img{height:auto;object-fit:contain;aspect-ratio:3/4}.cert-card img{width:100%;object-fit:contain}.cert-actions .btn{color:var(--text);font-weight:600}.mini-stats{display:none!important}
+
+
+/* V21: animated double orbit frame, with responsive clearance. */
+.portrait-stage {
+  --ring-gap: 11px;
+  --ring-outer: 22px;
+  position: relative;
+  isolation: isolate;
+  width: min(calc(100% - 38px), 440px);
+  max-width: 440px;
+  margin-inline: auto;
+}
+.portrait-stage .ring {
+  z-index: 0;
+  pointer-events: none;
+  transform-origin: center;
+  border-radius: 34px;
+}
+.portrait-stage .ring-one {
+  inset: calc(-1 * var(--ring-gap));
+  border: 1px dashed color-mix(in srgb, var(--accent) 48%, transparent);
+  animation: portrait-orbit-inner 7s ease-in-out infinite alternate;
+  transform: rotate(-4deg);
+}
+.portrait-stage .ring-two {
+  inset: calc(-1 * var(--ring-outer));
+  border: 1px solid color-mix(in srgb, var(--accent-2) 30%, transparent);
+  animation: portrait-orbit-outer 9s ease-in-out infinite alternate;
+  transform: rotate(4deg);
+  opacity: .8;
+}
+.portrait-stage .ring-one::after {
+  content: "";
+  position: absolute;
+  top: 12%; right: -4px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent), 0 0 22px var(--accent);
+}
+.portrait-stage .portrait-card { z-index: 1; overflow: hidden; }
+.portrait-stage .portrait-card img { height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
+@keyframes portrait-orbit-inner {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+@keyframes portrait-orbit-outer {
+  from { transform: rotate(4deg) scale(.99); }
+  to { transform: rotate(-4deg) scale(1); }
+}
+@media (max-width: 1100px) {
+  .portrait-stage { width: min(calc(100% - 44px), 410px); --ring-gap: 9px; --ring-outer: 17px; }
+}
+@media (max-width: 760px) {
+  .portrait-stage { width: min(calc(100% - 36px), 320px); --ring-gap: 7px; --ring-outer: 12px; }
+  .portrait-stage .ring { border-radius: 28px; }
+  .portrait-stage .portrait-card { transform: none !important; }
+  .portrait-stage .portrait-card img { width: min(84%, 250px); }
+  .portrait-top, .portrait-bottom { gap: 8px; flex-wrap: wrap; }
+}
+@media (max-width: 420px) {
+  .portrait-stage { width: min(calc(100% - 34px), 300px); --ring-gap: 6px; --ring-outer: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="running"]) .portrait-stage .ring { animation: none !important; }
+}
+html[data-motion="paused"] .portrait-stage .ring { animation-play-state: paused !important; }
+
+/* V22: clearly visible, independent orbit motion; no image distortion. */
+.portrait-stage { --sway: 5deg; --sway-negative: -5deg; }
+.portrait-stage .ring-one { border-color: var(--accent); border-width: 1.5px; opacity: .62; animation: frame-sway-one-v22 3.8s ease-in-out infinite; }
+.portrait-stage .ring-two { border-color: var(--accent-2); border-width: 1px; opacity: .42; animation: frame-sway-two-v22 5s ease-in-out infinite; }
+.portrait-stage .ring-one::after { top: 10%; right: -4px; width: 9px; height: 9px; animation: frame-beacon-v22 2s ease-in-out infinite; }
+.portrait-stage .ring-two::after { content: ""; position: absolute; bottom: 14%; left: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 14px var(--accent-2); }
+@keyframes frame-sway-one-v22 { 0%,100% { transform: rotate(var(--sway-negative)) scale(.99); } 50% { transform: rotate(var(--sway)) scale(1.015); } }
+@keyframes frame-sway-two-v22 { 0%,100% { transform: rotate(var(--sway)) scale(1); } 50% { transform: rotate(var(--sway-negative)) scale(.99); } }
+@keyframes frame-beacon-v22 { 0%,100% { opacity: .7; } 50% { opacity: 1; box-shadow: 0 0 10px var(--accent),0 0 24px var(--accent); } }
+@media(max-width:760px) { .portrait-stage { width:min(calc(100% - 48px),320px); --sway:4deg; --sway-negative:-4deg; } }
+@media(max-width:420px) { .portrait-stage { width:min(calc(100% - 42px),300px); } }
+@media(prefers-reduced-motion:reduce) { html:not([data-motion="running"]) .ring::after { animation:none!important; } }
+html[data-motion="paused"] .ring,html[data-motion="paused"] .ring::after { animation-play-state:paused!important; }
+html[data-motion="paused"] .hero h1 .line { opacity:1;transform:none; }
+#motion-toggle[aria-pressed="true"] { border-color:var(--accent);color:var(--accent); }
